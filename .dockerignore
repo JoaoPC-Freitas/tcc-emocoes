@@ -5,6 +5,9 @@ __pycache__/
 .git
 .gitignore
 .env
+.env.*
+!.env.example
+!.env.docker.example
 *.ipynb
 
 datasets/

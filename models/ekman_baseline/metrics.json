@@ -1,0 +1,14 @@
+{
+  "macro_f1_val": 0.6513118015470658,
+  "labels": [
+    "alegria",
+    "desprezo",
+    "medo",
+    "nojo",
+    "raiva",
+    "surpresa",
+    "tristeza"
+  ],
+  "stop_words": "none",
+  "random_state": 42
+}

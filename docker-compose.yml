@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    ports:
+      - "0.0.0.0:8000:8000"
+    env_file:
+      - .env.docker
+    environment:
+      MODEL_DIR: /app/models/ekman_baseline    # se ainda usar baseline pra alguma coisa
+      TRANSFORMER_MODEL_DIR: /app/models/ekman_transformer
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:8000/healthz').getcode()==200 else sys.exit(1)" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # Se quiser montar os modelos da máquina local (em vez de copiar para a imagem), descomente:
+    # volumes:
+    #   - ./models/ekman_baseline:/app/models/ekman_baseline:ro

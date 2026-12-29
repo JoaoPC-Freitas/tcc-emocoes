@@ -1,0 +1,21 @@
+﻿# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+
+# Training checkpoints
+models/ekman_transformer/checkpoints/
+
+models/ekman_transformer/model.safetensors
+
+# Logs
+*.log
